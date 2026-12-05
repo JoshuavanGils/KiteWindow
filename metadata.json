@@ -1,0 +1,6 @@
+{
+  "name": "KiteWindow",
+  "description": "5-day local beach wind, wave, and tide forecast with recommended kite size, wetsuit thickness, perfect-session alerts, and iOS Scriptable widget sync.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

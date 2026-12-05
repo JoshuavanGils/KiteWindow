@@ -1,0 +1,50 @@
+name: Update Scriptable Widget Forecast
+
+on:
+  schedule:
+    # Runs every 30 minutes to keep public/widget.json fresh
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate latest widget.json
+        env:
+          # Customize these in GitHub Repo Variables (Settings -> Secrets and variables -> Actions -> Variables)
+          KITE_LAT: ${{ vars.KITE_LAT || '52.3749' }}
+          KITE_LON: ${{ vars.KITE_LON || '4.5255' }}
+          KITE_SPOT_NAME: ${{ vars.KITE_SPOT_NAME || 'Zandvoort aan Zee' }}
+          KITE_SPOT_REGION: ${{ vars.KITE_SPOT_REGION || 'North Holland' }}
+          KITE_SPOT_COUNTRY: ${{ vars.KITE_SPOT_COUNTRY || 'Netherlands' }}
+          KITE_COAST_FACING: ${{ vars.KITE_COAST_FACING || '285' }}
+          KITE_WEIGHT: ${{ vars.KITE_WEIGHT || '75' }}
+          KITE_BOARD: ${{ vars.KITE_BOARD || 'twintip' }}
+          KITE_MIN_WIND: ${{ vars.KITE_MIN_WIND || '15' }}
+          KITE_MAX_WIND: ${{ vars.KITE_MAX_WIND || '30' }}
+          KITE_UNIT: ${{ vars.KITE_UNIT || 'kn' }}
+        run: node scripts/update-widget-json.ts
+
+      - name: Commit updated widget.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/widget.json
+          if git diff --staged --quiet; then
+            echo "No changes to widget.json"
+          else
+            git commit -m "chore: update kite widget forecast"
+            git push
+          fi

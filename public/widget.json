@@ -1,0 +1,124 @@
+{
+  "spot": {
+    "name": "Zandvoort aan Zee",
+    "region": "North Holland, Netherlands",
+    "latitude": 52.3749,
+    "longitude": 4.5255
+  },
+  "updatedAt": "2026-12-05T18:51:39.377Z",
+  "timezone": "Europe/Amsterdam",
+  "unit": "kn",
+  "current": {
+    "time": "2026-12-05T19:00",
+    "wind": 3,
+    "gust": 6,
+    "windKn": 3,
+    "gustKn": 6,
+    "directionDeg": 14,
+    "cardinal": "NNE",
+    "aspect": "Sideshore",
+    "airTempC": 7,
+    "waterTempC": 8.3,
+    "weatherLabel": "Overcast",
+    "waveHeightM": 0.06,
+    "wavePeriodS": 6.7,
+    "tideHeightM": -1.13,
+    "tideTrend": "falling"
+  },
+  "gear": {
+    "kite": "Too Light",
+    "backupKite": null,
+    "wetsuit": "5/4mm Fullsuit",
+    "accessories": [
+      "5mm Boots",
+      "Hood",
+      "Gloves"
+    ]
+  },
+  "tide": {
+    "currentM": -1.13,
+    "trend": "falling",
+    "nextHigh": {
+      "time": "02:00",
+      "heightM": 0.71
+    },
+    "nextLow": {
+      "time": "20:00",
+      "heightM": -1.29
+    }
+  },
+  "session": {
+    "rating": "light",
+    "ratingLabel": "Too Light",
+    "isPerfect": false,
+    "nextPerfectWindow": {
+      "dayLabel": "Wed, Dec 9",
+      "start": "09:00",
+      "end": "17:00",
+      "avgWind": 18,
+      "kite": "8m²"
+    }
+  },
+  "forecastDays": [
+    {
+      "dayName": "Sat",
+      "shortDate": "Dec 5",
+      "wind": 3,
+      "gust": 9,
+      "cardinal": "E",
+      "waveM": 0.1,
+      "kite": "Too Light",
+      "wetsuit": "5/4mm Fullsuit",
+      "rating": "light",
+      "isPerfect": false
+    },
+    {
+      "dayName": "Sun",
+      "shortDate": "Dec 6",
+      "wind": 3,
+      "gust": 7,
+      "cardinal": "SSW",
+      "waveM": 0.2,
+      "kite": "Too Light",
+      "wetsuit": "5/4mm Fullsuit",
+      "rating": "light",
+      "isPerfect": false
+    },
+    {
+      "dayName": "Mon",
+      "shortDate": "Dec 7",
+      "wind": 5,
+      "gust": 17,
+      "cardinal": "SSW",
+      "waveM": 0.4,
+      "kite": "15m²",
+      "wetsuit": "5/4mm Fullsuit",
+      "rating": "light",
+      "isPerfect": false
+    },
+    {
+      "dayName": "Tue",
+      "shortDate": "Dec 8",
+      "wind": 9,
+      "gust": 23,
+      "cardinal": "W",
+      "waveM": 0.8,
+      "kite": "15m²",
+      "wetsuit": "5/4mm Fullsuit",
+      "rating": "light",
+      "isPerfect": false
+    },
+    {
+      "dayName": "Wed",
+      "shortDate": "Dec 9",
+      "wind": 18,
+      "gust": 27,
+      "cardinal": "NW",
+      "waveM": null,
+      "kite": "8m²",
+      "wetsuit": "5/4mm Fullsuit",
+      "rating": "epic",
+      "isPerfect": true
+    }
+  ]
+}
