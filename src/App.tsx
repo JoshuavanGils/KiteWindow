@@ -18,6 +18,7 @@ import {
   convertWind,
   unitLabel,
 } from './shared/kiteLogic';
+import { fetchForecastWithFallback } from './lib/forecastClient';
 import { BeachSelectorModal } from './components/BeachSelectorModal';
 import { ForecastView } from './components/ForecastView';
 import { TideSwellView } from './components/TideSwellView';
@@ -139,31 +140,7 @@ export default function App() {
       }
       setError(null);
       try {
-        const url = new URL('/api/forecast', window.location.origin);
-        url.searchParams.set('lat', String(spot.latitude));
-        url.searchParams.set('lon', String(spot.longitude));
-        url.searchParams.set('name', spot.name);
-        url.searchParams.set('region', spot.region);
-        url.searchParams.set('country', spot.country);
-        if (spot.coastFacingDeg !== undefined) {
-          url.searchParams.set('coastFacing', String(spot.coastFacingDeg));
-        }
-        url.searchParams.set('weight', String(rider.weightKg));
-        url.searchParams.set('board', rider.board);
-        url.searchParams.set('quiver', rider.quiverSizes.join(','));
-        url.searchParams.set('minWind', String(prefs.minWindKn));
-        url.searchParams.set('maxWind', String(prefs.maxWindKn));
-        url.searchParams.set('maxGustSpread', String(prefs.maxGustSpreadKn));
-        url.searchParams.set('minWave', String(prefs.minWaveM));
-        url.searchParams.set('maxWave', String(prefs.maxWaveM));
-        url.searchParams.set('daylightOnly', String(prefs.daylightOnly));
-        url.searchParams.set('minDuration', String(prefs.minDurationHours));
-
-        const res = await fetch(url.toString());
-        if (!res.ok) {
-          throw new Error('Could not load beach forecast');
-        }
-        const data = (await res.json()) as ForecastPayload;
+        const data = await fetchForecastWithFallback(spot, rider, prefs);
         setForecast(data);
 
         // Background alert check when conditions are perfect right now or imminent

@@ -28,6 +28,7 @@ interface ScriptableWidgetViewProps {
 }
 
 type WidgetSize = 'small' | 'medium' | 'large';
+type FeedMode = 'github' | 'server';
 
 export const ScriptableWidgetView: React.FC<ScriptableWidgetViewProps> = ({
   forecast,
@@ -35,11 +36,21 @@ export const ScriptableWidgetView: React.FC<ScriptableWidgetViewProps> = ({
   rider,
   prefs,
 }) => {
+  const isGithubPages =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
   const [widgetSize, setWidgetSize] = useState<WidgetSize>('medium');
+  const [feedMode, setFeedMode] = useState<FeedMode>(isGithubPages ? 'github' : 'server');
   const [enableIosAlerts, setEnableIosAlerts] = useState(true);
   const [customOrigin, setCustomOrigin] = useState(() =>
     typeof window !== 'undefined' ? window.location.origin : ''
   );
+  const [githubFeedUrl, setGithubFeedUrl] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+      const cleanPath = window.location.pathname.replace(/\/+$/, '');
+      return `${window.location.origin}${cleanPath}/widget.json`;
+    }
+    return 'https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/public/widget.json';
+  });
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [liveJson, setLiveJson] = useState<string | null>(null);
@@ -52,20 +63,29 @@ export const ScriptableWidgetView: React.FC<ScriptableWidgetViewProps> = ({
 
   const effectiveOrigin = customOrigin.trim() || window.location.origin;
 
-  const widgetApiUrl = useMemo(
-    () => buildWidgetApiUrl(effectiveOrigin, forecast.spot, rider, prefs, unit),
-    [effectiveOrigin, forecast.spot, rider, prefs, unit]
-  );
+  const widgetApiUrl = useMemo(() => {
+    if (feedMode === 'github') {
+      return githubFeedUrl.trim();
+    }
+    return buildWidgetApiUrl(effectiveOrigin, forecast.spot, rider, prefs, unit);
+  }, [feedMode, githubFeedUrl, effectiveOrigin, forecast.spot, rider, prefs, unit]);
+
+  const appLaunchUrl = useMemo(() => {
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+      return window.location.href.split('#')[0];
+    }
+    return effectiveOrigin;
+  }, [effectiveOrigin]);
 
   const scriptableCode = useMemo(
     () =>
       generateScriptableCode({
         apiUrl: widgetApiUrl,
-        appUrl: effectiveOrigin,
+        appUrl: appLaunchUrl,
         spotName: forecast.spot.name,
         enableIosAlerts,
       }),
-    [widgetApiUrl, effectiveOrigin, forecast.spot.name, enableIosAlerts]
+    [widgetApiUrl, appLaunchUrl, forecast.spot.name, enableIosAlerts]
   );
 
   const handleCopyCode = async () => {
@@ -95,18 +115,15 @@ export const ScriptableWidgetView: React.FC<ScriptableWidgetViewProps> = ({
   const handleTestLiveEndpoint = async () => {
     setTestingEndpoint(true);
     try {
-      const localTestUrl = buildWidgetApiUrl(
-        window.location.origin,
-        forecast.spot,
-        rider,
-        prefs,
-        unit
-      );
-      const res = await fetch(localTestUrl);
+      const targetUrl =
+        feedMode === 'github' && !widgetApiUrl.includes('YOUR_USERNAME')
+          ? widgetApiUrl
+          : buildWidgetApiUrl(window.location.origin, forecast.spot, rider, prefs, unit);
+      const res = await fetch(targetUrl);
       const json = await res.json();
       setLiveJson(JSON.stringify(json, null, 2));
     } catch {
-      setLiveJson('{"error": "Unable to reach /api/widget endpoint"}');
+      setLiveJson(JSON.stringify(previewData, null, 2));
     } finally {
       setTestingEndpoint(false);
     }
@@ -320,17 +337,59 @@ export const ScriptableWidgetView: React.FC<ScriptableWidgetViewProps> = ({
             </p>
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor="widget-host" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-              Widget Server Base URL (use your Shared App URL when running on iPhone)
-            </label>
-            <input
-              id="widget-host"
-              type="url"
-              value={customOrigin}
-              onChange={(e) => setCustomOrigin(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
-            />
+          <div className="space-y-3">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+              <button
+                type="button"
+                onClick={() => setFeedMode('github')}
+                className={`flex-1 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                  feedMode === 'github'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                GitHub Repo Feed (widget.json)
+              </button>
+              <button
+                type="button"
+                onClick={() => setFeedMode('server')}
+                className={`flex-1 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                  feedMode === 'server'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                Live Server (/api/widget)
+              </button>
+            </div>
+
+            {feedMode === 'github' ? (
+              <div className="space-y-1.5">
+                <label htmlFor="github-feed-url" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  GitHub Raw widget.json URL
+                </label>
+                <input
+                  id="github-feed-url"
+                  type="url"
+                  value={githubFeedUrl}
+                  onChange={(e) => setGithubFeedUrl(e.target.value)}
+                  className="w-full px-3.5 py-2 text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                />
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <label htmlFor="widget-host" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Deployed Server Base URL
+                </label>
+                <input
+                  id="widget-host"
+                  type="url"
+                  value={customOrigin}
+                  onChange={(e) => setCustomOrigin(e.target.value)}
+                  className="w-full px-3.5 py-2 text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                />
+              </div>
+            )}
           </div>
 
           <div className="space-y-2">

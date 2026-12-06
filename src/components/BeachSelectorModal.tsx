@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Compass, MapPin, Search, X } from 'lucide-react';
 import { BeachSpot, CURATED_BEACHES } from '../shared/kiteLogic';
+import { searchBeachesWithFallback } from '../lib/forecastClient';
 
 interface BeachSelectorModalProps {
   open: boolean;
@@ -37,14 +38,8 @@ export const BeachSelectorModal: React.FC<BeachSelectorModalProps> = ({
       setSearching(true);
       setSearchError(null);
       try {
-        const res = await fetch(`/api/beaches/search?q=${encodeURIComponent(trimmed)}`);
-        const data = (await res.json()) as { results?: BeachSpot[]; error?: string };
-        if (!res.ok) {
-          setSearchError(data.error ?? 'Search failed.');
-          setResults([]);
-        } else {
-          setResults(data.results ?? []);
-        }
+        const found = await searchBeachesWithFallback(trimmed);
+        setResults(found);
       } catch {
         setSearchError('Could not reach location search service.');
       } finally {
