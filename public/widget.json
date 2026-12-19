@@ -5,29 +5,29 @@
     "latitude": 52.3749,
     "longitude": 4.5255
   },
-  "updatedAt": "2026-12-19T14:51:13.194Z",
+  "updatedAt": "2026-12-19T18:57:54.483Z",
   "timezone": "Europe/Amsterdam",
   "unit": "kn",
   "current": {
-    "time": "2026-12-19T15:00",
-    "wind": 10,
-    "gust": 21,
-    "windKn": 10,
-    "gustKn": 21,
-    "directionDeg": 168,
-    "cardinal": "SSE",
-    "aspect": "Side-Offshore",
+    "time": "2026-12-19T19:00",
+    "wind": 9,
+    "gust": 16,
+    "windKn": 9,
+    "gustKn": 16,
+    "directionDeg": 183,
+    "cardinal": "S",
+    "aspect": "Sideshore",
     "airTempC": 9,
     "waterTempC": 8.2,
-    "weatherLabel": "Overcast",
-    "waveHeightM": 0.48,
-    "wavePeriodS": 5.3,
-    "tideHeightM": -0.54,
-    "tideTrend": "falling"
+    "weatherLabel": "Drizzle",
+    "waveHeightM": 0.42,
+    "wavePeriodS": 4.9,
+    "tideHeightM": -0.55,
+    "tideTrend": "rising"
   },
   "gear": {
-    "kite": "13.5m²",
-    "backupKite": "15m²",
+    "kite": "Too Light",
+    "backupKite": null,
     "wetsuit": "5/4mm Fullsuit",
     "accessories": [
       "5mm Boots",
@@ -36,15 +36,15 @@
     ]
   },
   "tide": {
-    "currentM": -0.54,
-    "trend": "falling",
+    "currentM": -0.55,
+    "trend": "rising",
     "nextHigh": {
       "time": "23:00",
       "heightM": 0.77
     },
     "nextLow": {
-      "time": "17:00",
-      "heightM": -0.75
+      "time": "07:00",
+      "heightM": -0.51
     }
   },
   "session": {
@@ -75,10 +75,10 @@
     {
       "dayName": "Sun",
       "shortDate": "Dec 20",
-      "wind": 5,
+      "wind": 6,
       "gust": 19,
       "cardinal": "SE",
-      "waveM": 0.4,
+      "waveM": 0.5,
       "kite": "Too Light",
       "wetsuit": "5/4mm Fullsuit",
       "rating": "light",
@@ -87,10 +87,10 @@
     {
       "dayName": "Mon",
       "shortDate": "Dec 21",
-      "wind": 6,
-      "gust": 17,
-      "cardinal": "WSW",
-      "waveM": 0.6,
+      "wind": 5,
+      "gust": 18,
+      "cardinal": "W",
+      "waveM": 0.9,
       "kite": "Too Light",
       "wetsuit": "5/4mm Fullsuit",
       "rating": "light",
@@ -100,7 +100,7 @@
       "dayName": "Tue",
       "shortDate": "Dec 22",
       "wind": 9,
-      "gust": 17,
+      "gust": 20,
       "cardinal": "SE",
       "waveM": 0.5,
       "kite": "13.5m²",
