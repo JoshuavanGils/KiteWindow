@@ -5,24 +5,24 @@
     "latitude": 52.3749,
     "longitude": 4.5255
   },
-  "updatedAt": "2026-12-30T21:31:31.878Z",
+  "updatedAt": "2026-12-31T02:01:33.860Z",
   "timezone": "Europe/Amsterdam",
   "unit": "kn",
   "current": {
-    "time": "2026-12-30T22:00",
+    "time": "2026-12-31T03:00",
     "wind": 12,
-    "gust": 23,
+    "gust": 25,
     "windKn": 12,
-    "gustKn": 23,
-    "directionDeg": 231,
-    "cardinal": "SW",
-    "aspect": "Side-Onshore",
-    "airTempC": 8,
-    "waterTempC": 8.2,
+    "gustKn": 25,
+    "directionDeg": 185,
+    "cardinal": "S",
+    "aspect": "Sideshore",
+    "airTempC": 6,
+    "waterTempC": 8.1,
     "weatherLabel": "Drizzle",
-    "waveHeightM": 0.64,
+    "waveHeightM": 0.82,
     "wavePeriodS": 4.8,
-    "tideHeightM": 1.08,
+    "tideHeightM": 0.08,
     "tideTrend": "falling"
   },
   "gear": {
@@ -36,7 +36,7 @@
     ]
   },
   "tide": {
-    "currentM": 1.08,
+    "currentM": 0.08,
     "trend": "falling",
     "nextHigh": {
       "time": "09:00",
@@ -53,29 +53,17 @@
     "isPerfect": false,
     "nextPerfectWindow": {
       "dayLabel": "Sat, Jan 2",
-      "start": "12:00",
-      "end": "15:00",
-      "avgWind": 16,
-      "kite": "9m²"
+      "start": "10:00",
+      "end": "12:00",
+      "avgWind": 15,
+      "kite": "10m²"
     }
   },
   "forecastDays": [
     {
-      "dayName": "Wed",
-      "shortDate": "Dec 30",
-      "wind": 12,
-      "gust": 38,
-      "cardinal": "WSW",
-      "waveM": 1.5,
-      "kite": "9m²",
-      "wetsuit": "5/4mm Fullsuit",
-      "rating": "good",
-      "isPerfect": false
-    },
-    {
       "dayName": "Thu",
       "shortDate": "Dec 31",
-      "wind": 19,
+      "wind": 20,
       "gust": 40,
       "cardinal": "WSW",
       "waveM": 1.5,
@@ -87,9 +75,9 @@
     {
       "dayName": "Fri",
       "shortDate": "Jan 1",
-      "wind": 11,
-      "gust": 36,
-      "cardinal": "SE",
+      "wind": 12,
+      "gust": 35,
+      "cardinal": "SSE",
       "waveM": 1.5,
       "kite": "10m²",
       "wetsuit": "6/5mm Hooded Full",
@@ -100,10 +88,10 @@
       "dayName": "Sat",
       "shortDate": "Jan 2",
       "wind": 14,
-      "gust": 30,
+      "gust": 35,
       "cardinal": "WNW",
       "waveM": 1.6,
-      "kite": "9m²",
+      "kite": "10m²",
       "wetsuit": "6/5mm Hooded Full",
       "rating": "good",
       "isPerfect": true
@@ -111,13 +99,25 @@
     {
       "dayName": "Sun",
       "shortDate": "Jan 3",
-      "wind": 12,
-      "gust": 26,
+      "wind": 13,
+      "gust": 31,
       "cardinal": "WNW",
       "waveM": null,
       "kite": "11m²",
       "wetsuit": "6/5mm Hooded Full",
       "rating": "good",
+      "isPerfect": false
+    },
+    {
+      "dayName": "Mon",
+      "shortDate": "Jan 4",
+      "wind": 7,
+      "gust": 14,
+      "cardinal": "S",
+      "waveM": null,
+      "kite": "Too Light",
+      "wetsuit": "6/5mm Hooded Full",
+      "rating": "light",
       "isPerfect": false
     }
   ]
